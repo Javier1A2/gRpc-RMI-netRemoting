@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selector gRPC / RMI - Editor de Procedimientos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Selector de protocolo y editor de procedimientos</h1>
+      <p>Elige un protocolo (gRPC o RMI), define procedimientos/funciones y pruébalos desde la interfaz.</p>
+    </header>
+
+    <section class="protocol-select">
+      <label>Selecciona protocolo:</label>
+      <div class="buttons">
+        <button id="btn-grpc" class="protocol-btn active" data-proto="grpc">gRPC</button>
+        <button id="btn-rmi" class="protocol-btn" data-proto="rmi">RMI</button>
+        <button id="btn-net" class="protocol-btn" data-proto="net">.NET Remoting</button>
+      </div>
+      <div style="margin-top:8px">
+        <label>Modo de ejecución:</label>
+        <div style="display:flex;gap:8px;margin-top:6px;align-items:center">
+          <select id="exec-mode">
+            <option value="local">Local (UI)</option>
+            <option value="backend">Backend (remoto)</option>
+          </select>
+          <button id="deploy-local" type="button">Desplegar localmente</button>
+          <span id="deploy-status" style="color:var(--muted);font-size:13px">No desplegado</span>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+          <label for="backend-url">Backend URL</label>
+          <input id="backend-url" placeholder="http://localhost:3000" />
+          <button id="deploy-backend" type="button">Enviar al backend</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="editor">
+      <h2>Crear procedimiento / función</h2>
+      <form id="proc-form">
+        <div class="form-row">
+          <label for="proc-name">Nombre</label>
+          <input id="proc-name" required />
+        </div>
+        <div class="form-row">
+          <label for="proc-type">Tipo</label>
+          <select id="proc-type">
+            <option value="procedure">Procedure (no devuelve)</option>
+            <option value="function">Function (devuelve valor)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="proc-params">Parámetros (json array)</label>
+          <input id="proc-params" placeholder='e.g. [{"name":"x","type":"int"}]' />
+        </div>
+        <div class="form-row">
+          <label for="proc-return">Tipo de retorno (si aplica)</label>
+          <input id="proc-return" placeholder='e.g. int, string' />
+        </div>
+        <div class="form-row">
+          <label for="proc-body">Cuerpo (pseudocódigo)</label>
+          <textarea id="proc-body" rows="6" placeholder="return x + 1;"></textarea>
+        </div>
+        <div class="form-actions">
+          <button id="save-proc">Guardar</button>
+          <button id="run-proc" type="button">Probar / Ejecutar</button>
+          <button id="export-artifact" type="button">Exportar artefacto</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list">
+      <h2>Procedimientos definidos</h2>
+      <ul id="proc-list"></ul>
+    </section>
+
+    <section class="output">
+      <h2>Salida / Logs</h2>
+      <pre id="output-area">Listo.</pre>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

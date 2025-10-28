@@ -106,13 +106,3 @@ Llamada a `POST /invoke` (ejemplo):
 Salida esperada y troubleshooting
 - Inline / Local simulado: si `add` usa valores de muestra (42,42) y `return x + y;` verás `84` en logs.
 - Backend gRPC: si llamas `/invoke` sin `args` el backend puede enviar `null` y devolver `0` (comportamiento actual). Para garantizar resultados coherentes, pasa `args` explícitos o aplica la mejora pendiente en el backend.
-
-Limitaciones y notas finales
-- La UI está pensada para prototipado y enseñanza — no uses `new Function(...)` con código no confiable.
-- Las plantillas generadas (`.proto`, `.java`, `.cs`) son minimales y requieren implementación/ajustes para funcionar en servidores reales.
-- Próximos pasos recomendados (si trabajas en producción o pruebas avanzadas):
-  - Añadir validación de parámetros y editor enriquecido (Monaco/CodeMirror).
-  - Implementar servidores nativos Java RMI / .NET y conectar la UI.
-  - Mejorar `/invoke` en el backend para rellenar args faltantes con valores de muestra.
-
-Si quieres, actualizo este README para incluir un ejemplo paso a paso con capturas de pantalla y un script de demo que: despliegue el backend, suba un procedimiento `add` y lo invoque end-to-end. Dime si lo añado.
